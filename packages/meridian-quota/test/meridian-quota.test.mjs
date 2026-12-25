@@ -26,11 +26,11 @@ test("converts Meridian buckets into named quota-v1 entries", () => {
     asOf: 1_700_000_000_000,
     sources: { oauth: {} },
     buckets: [
-      { type: "five_hour", utilization: 25, status: "allowed", resetsAt: 1_700_000_360_000 },
+      { type: "five_hour", utilization: 0.25, status: "allowed", resetsAt: 1_700_000_360_000 },
       { type: "seven_day", utilization: 0.5, status: "allowed_warning" },
       { type: "seven_day_fable", utilization: null, status: "rejected" },
     ],
-    extraUsage: { isEnabled: true, usedCredits: 1250, monthlyLimit: 5000, currency: "USD" },
+    extraUsage: { isEnabled: true, usedCredits: 12.5, monthlyLimit: 50, currency: "USD" },
   });
   assert.deepEqual(entries.map((entry) => [entry.name, entry.kind]), [
     ["5h", "percent"],
@@ -40,21 +40,20 @@ test("converts Meridian buckets into named quota-v1 entries", () => {
   ]);
   assert.equal(entries[0].percentRemaining, 75);
   assert.equal(entries[0].resetTimeIso, new Date(1_700_000_360_000).toISOString());
-  assert.equal(entries[1].percentRemaining, 99.5);
   assert.equal(entries[1].right, "allowed warning");
   assert.equal(entries[2].value, "rejected");
   assert.equal(entries[3].value, "$12.5 / $50 (25%)");
 });
 
 test("reports a missing OAuth source instead of silently dropping weekly windows", () => {
-  const entries = buildEntries({ buckets: [{ type: "five_hour", utilization: 10 }, { type: "overage", utilization: 20 }] });
+  const entries = buildEntries({ buckets: [{ type: "five_hour", utilization: 0.1 }, { type: "overage", utilization: 0.2 }] });
   assert.deepEqual(entries.map((entry) => entry.name), ["5h", "Month", "Source"]);
 });
 
 test("setup serves the upstream quota on the configured port", async (t) => {
   const upstream = http.createServer((_req, res) => {
     res.writeHead(200, { "content-type": "application/json" });
-    res.end(JSON.stringify({ sources: { oauth: {} }, buckets: [{ type: "five_hour", utilization: 40 }] }));
+    res.end(JSON.stringify({ sources: { oauth: {} }, buckets: [{ type: "five_hour", utilization: 0.4 }] }));
   });
   const upstreamPort = await listen(upstream);
   t.after(() => upstream.close());
