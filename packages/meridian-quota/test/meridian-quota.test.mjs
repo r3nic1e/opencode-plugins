@@ -30,7 +30,7 @@ test("converts Meridian buckets into named quota-v1 entries", () => {
       { type: "seven_day", utilization: 0.5, status: "allowed_warning" },
       { type: "seven_day_fable", utilization: null, status: "rejected" },
     ],
-    extraUsage: { isEnabled: true, usedCredits: 1250, monthlyLimit: 5000, currency: "USD" },
+    extraUsage: { isEnabled: true, usedCredits: 12.5, monthlyLimit: 50, currency: "USD" },
   });
   assert.deepEqual(entries.map((entry) => [entry.name, entry.kind]), [
     ["5h", "percent"],

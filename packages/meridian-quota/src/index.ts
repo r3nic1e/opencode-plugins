@@ -183,7 +183,7 @@ export function buildEntries(payload: Json): unknown[] {
         name: "Extra usage",
         label: "Extra",
         resultType: "spend",
-        value: `${formatMoney(used / 100, currency)} / ${formatMoney(limit / 100, currency)} (${percentUsed}%)`,
+        value: `${formatMoney(used, currency)} / ${formatMoney(limit, currency)} (${percentUsed}%)`,
         ...(asOfIso ? { observedAtIso: asOfIso } : {}),
       });
       monthlyReported = true;
