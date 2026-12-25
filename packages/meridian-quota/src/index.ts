@@ -83,9 +83,8 @@ function formatMoney(value: number, currency: string): string {
   }
 }
 
-/** Meridian reports utilization as a 0..1 fraction; quota-v1 wants percent remaining. */
 function percentRemainingFrom(utilization: number): number {
-  return Math.round((1 - utilization) * 1000) / 10;
+  return Math.round((100 - utilization) * 10) / 10;
 }
 
 function statusText(status: string): string {
